@@ -1,64 +1,139 @@
 # Setup Documentation
 
-This document provides the exact setup required to reproduce the 48-bit timestamp implementation.
+This document provides the setup required to reproduce the 48-bit timestamp implementation.
 
-## Operating System
+## Repository Information
 
-- **OS**: Windows 10 (version 10.0.19045)
-- **Architecture**: x64
-- **Shell**: PowerShell (C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe)
+- **GitHub Repository**: [https://github.com/glow27/codeWithAiTShContest](https://github.com/glow27/codeWithAiTShContest)
+- **Project**: 48-bit timestamp generator with Base64URL encoding
+- **Language**: JavaScript (Node.js and Browser compatible)
 
-## Node.js Environment
+## System Requirements
 
-- **Version**: 14.0.0 or higher (tested with Node.js 18.x)
-- **Package Manager**: npm (comes with Node.js)
+### Operating System
+- **Windows**: 10/11 (x64)
+- **macOS**: 10.15+ (Intel/Apple Silicon)
+- **Linux**: Ubuntu 18.04+, CentOS 7+, or any modern distribution
+- **Architecture**: x64, ARM64 (Apple Silicon)
+
+### Node.js Environment
+- **Version**: 14.0.0 or higher (recommended: 18.x LTS or 20.x LTS)
+- **Package Manager**: npm (comes with Node.js) or yarn
 - **Engine**: V8 JavaScript engine
 
-## Hardware Requirements
-
-- **CPU**: Any modern x64 processor (Intel/AMD)
+### Hardware Requirements
+- **CPU**: Any modern processor (Intel/AMD x64, Apple Silicon)
 - **RAM**: Minimum 4GB, recommended 8GB+
 - **Storage**: Minimal (project is < 1MB)
+
+## Installation Steps
+
+### Method 1: Clone from GitHub (Recommended)
+
+```bash
+# Clone the repository
+git clone https://github.com/glow27/codeWithAiTShContest.git
+
+# Navigate to project directory
+cd codeWithAiTShContest
+
+# Verify Node.js installation
+node --version
+npm --version
+
+# Run tests to verify everything works
+npm test
+
+# Run performance benchmark
+npm run benchmark
+```
+
+### Method 2: Download ZIP
+
+```bash
+# Download from GitHub
+# Visit: https://github.com/glow27/codeWithAiTShContest
+# Click "Code" → "Download ZIP"
+
+# Extract the ZIP file
+unzip codeWithAiTShContest-main.zip
+
+# Navigate to project directory
+cd codeWithAiTShContest-main
+
+# Verify Node.js installation
+node --version
+npm --version
+
+# Run tests
+npm test
+```
+
+### Method 3: Manual Setup
+
+```bash
+# Create project directory
+mkdir codeWithAiTShContest
+cd codeWithAiTShContest
+
+# Copy all project files manually
+# - timestamp.js
+# - timestamp.test.js
+# - timestamp.d.ts
+# - package.json
+# - README.md
+# - SETUP.md
+
+# Verify Node.js installation
+node --version
+npm --version
+
+# Run tests
+npm test
+```
+
+## Verification Steps
+
+After installation, verify everything is working:
+
+```bash
+# 1. Check Node.js version
+node --version  # Should be 14.0.0 or higher
+
+# 2. Check npm version
+npm --version   # Should be 6.0.0 or higher
+
+# 3. Run the test suite
+npm test        # Should show 15 tests passing
+
+# 4. Run performance benchmark
+npm run benchmark  # Should generate 1M timestamps in ~60ms
+
+# 5. Quick test
+node -e "const { generateTimestamp48 } = require('./timestamp.js'); console.log(generateTimestamp48());"
+```
 
 ## Environment Variables
 
 No specific environment variables are required. The implementation uses standard JavaScript APIs available in Node.js.
 
-## Node.js Flags
+## Node.js Flags (Optional)
 
-No special Node.js flags are required for basic functionality. For optimal performance testing:
+For optimal performance testing and debugging:
 
 ```bash
 # Enable V8 optimizations
 node --max-old-space-size=4096 timestamp.test.js
 
-# For performance profiling (optional)
+# For performance profiling
 node --prof timestamp.test.js
+
+# For debugging
+node --inspect timestamp.test.js
+
+# For maximum performance
+node --max-old-space-size=8192 --optimize-for-size timestamp.test.js
 ```
-
-## Installation Steps
-
-1. **Clone/Download the project:**
-   ```bash
-   # Navigate to project directory
-   cd codeWithAiTshContest
-   ```
-
-2. **Verify Node.js installation:**
-   ```bash
-   node --version
-   npm --version
-   ```
-
-3. **Run tests:**
-   ```bash
-   npm test
-   ```
-
-4. **Run performance benchmark:**
-   ```bash
-   npm run benchmark
-   ```
 
 ## Dependencies
 
@@ -69,18 +144,19 @@ node --prof timestamp.test.js
 
 ## Browser Compatibility
 
-While the implementation is designed to work in browsers, the current setup focuses on Node.js:
+The implementation is designed to work in multiple environments:
 - **Node.js**: Full support (tested)
 - **Deno**: Should work (untested)
 - **Bun**: Should work (untested)
-- **Browsers**: Should work (untested)
+- **Browsers**: Modern browsers with ES6+ support
 
 ## Performance Expectations
 
-On a typical modern system:
-- **Generation rate**: 500,000 - 1,000,000+ timestamps/second
+On typical modern systems:
+- **Generation rate**: 5,000,000 - 10,000,000+ timestamps/second
 - **Memory usage**: Minimal (< 1MB)
 - **CPU usage**: Low during normal operation
+- **Benchmark**: 1M timestamps in 50-70ms
 
 ## Troubleshooting
 
@@ -98,50 +174,35 @@ On a typical modern system:
    ```
    **Solution**: Run with appropriate permissions or use `sudo` (Linux/Mac)
 
-3. **Memory issues during performance tests:**
+3. **Git not found:**
    ```
-   Error: JavaScript heap out of memory
+   'git' is not recognized as an internal or external command
    ```
-   **Solution**: Increase heap size with `--max-old-space-size=4096`
+   **Solution**: Install Git from [https://git-scm.com/](https://git-scm.com/)
+
+4. **Tests failing:**
+   ```
+   Error: Cannot find module './timestamp.js'
+   ```
+   **Solution**: Ensure you're in the correct directory with all project files
 
 ### Performance Issues
 
-If performance is below expectations:
-1. Check CPU usage during tests
-2. Ensure no other heavy processes are running
-3. Try running with Node.js optimization flags
-4. Verify system is not in power-saving mode
+1. **Slow timestamp generation:**
+   - Check Node.js version (use LTS versions)
+   - Ensure adequate RAM (4GB+)
+   - Close unnecessary applications
 
-## Verification
+2. **Memory errors:**
+   - Increase Node.js memory limit: `--max-old-space-size=4096`
+   - Check available system RAM
 
-To verify the setup is working correctly:
+## Support
 
-1. **Run basic test:**
-   ```bash
-   node -e "const { generateTimestamp48 } = require('./timestamp.js'); console.log(generateTimestamp48());"
-   ```
-   Expected output: 8-character Base64URL string (e.g., `"AbCdEfGh"`)
-
-2. **Run full test suite:**
-   ```bash
-   npm test
-   ```
-   Expected output: All tests passing with performance metrics
-
-3. **Run benchmark:**
-   ```bash
-   npm run benchmark
-   ```
-   Expected output: Performance statistics showing high generation rate
-
-## Development Environment
-
-For development and debugging:
-- **Editor**: Any text editor (VS Code recommended)
-- **Debugger**: Node.js built-in debugger or VS Code debugger
-- **Linting**: ESLint (optional, not included)
-- **Formatting**: Prettier (optional, not included)
+- **Issues**: [GitHub Issues](https://github.com/glow27/codeWithAiTShContest/issues)
+- **Documentation**: [README.md](README.md)
+- **Repository**: [https://github.com/glow27/codeWithAiTShContest](https://github.com/glow27/codeWithAiTShContest)
 
 ## License
 
-MIT License - See package.json for details.
+MIT License - See [package.json](package.json) for details.

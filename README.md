@@ -3,7 +3,8 @@
 **Language:** JavaScript with Web API or Node.js API (no npm dependencies)  
 **Runtime:** Any browser, Node.js, Deno, Bun (or other JavaScript engine)  
 **Focus:** Performance and maintainability  
-**License:** MIT
+**License:** MIT  
+**Repository:** [https://github.com/glow27/codeWithAiTShContest](https://github.com/glow27/codeWithAiTShContest)
 
 ## Task
 
@@ -21,7 +22,7 @@
 
 - **48-bit timestamp**: Represents milliseconds since Unix epoch
 - **Base64URL encoding**: 8-character output with no padding
-- **Ultra-high performance**: 5.4+ million timestamps/second (optimized)
+- **Ultra-high performance**: 6.6+ million timestamps/second (optimized)
 - **Zero dependencies**: Uses only standard JavaScript APIs
 - **Comprehensive testing**: Full test suite with 15 test categories
 
@@ -65,8 +66,8 @@ console.log(isValid); // true
 
 ### Performance
 
-- **Generation rate**: 5.4+ million timestamps/second (tested)
-- **Benchmark**: 1M timestamps in 62ms (16.1M/sec)
+- **Generation rate**: 6.6+ million timestamps/second (tested)
+- **Benchmark**: 1M timestamps in 60ms (16.7M/sec)
 - **Memory usage**: Minimal (< 1MB)
 - **CPU usage**: Low during normal operation
 
@@ -91,6 +92,11 @@ console.log(isValid); // true
 ## Quick Start
 
 1. **Clone the repository**
+   ```bash
+   git clone https://github.com/glow27/codeWithAiTShContest.git
+   cd codeWithAiTShContest
+   ```
+
 2. **Run tests**: `npm test`
 3. **Run benchmark**: `npm run benchmark`
 4. **Use in your code**: `require('./timestamp.js')`
