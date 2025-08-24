@@ -1,0 +1,17 @@
+{
+  "name": "48bit-timestamp",
+  "version": "1.0.0",
+  "description": "Ultra-fast 48-bit timestamp generator with Base64URL encoding",
+  "main": "timestamp.js",
+  "types": "timestamp.d.ts",
+  "scripts": {
+    "test": "node timestamp.test.js",
+    "benchmark": "node -e \"const { generateTimestamp48 } = require('./timestamp.js'); const start = Date.now(); for(let i = 0; i < 1000000; i++) generateTimestamp48(); console.log('Generated 1M timestamps in', Date.now() - start, 'ms');\""
+  },
+  "keywords": ["timestamp", "48bit", "base64url", "performance", "ultra-fast"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
